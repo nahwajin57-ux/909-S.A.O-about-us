@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>909 S.A.O | Rules</title>
+
+<style>
+
+:root {
+    --red: #ff1010;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+
+    background: #050505;
+
+    color: white;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+
+nav {
+    height: 76px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+    background: rgba(5,5,5,.95);
+
+    border-bottom: 1px solid #222;
+}
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 20px;
+
+    font-weight: 900;
+}
+
+.brand img {
+
+    width: 48px;
+
+    height: 48px;
+
+    object-fit: contain;
+}
+
+.brand span {
+    color: var(--red);
+}
+
+.home {
+
+    background:
+    linear-gradient(
+    135deg,
+    #ff1717,
+    #900000
+    );
+
+    color: white;
+
+    text-decoration: none;
+
+    padding: 11px 18px;
+
+    border-radius: 8px;
+
+    font-weight: bold;
+
+    transition: .3s;
+}
+
+.home:hover {
+    transform: translateY(-3px);
+}
+
+/* HERO */
+
+.hero {
+
+    min-height: 500px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 80px 20px;
+
+    background:
+    radial-gradient(
+    circle at center,
+    rgba(255,0,0,.2),
+    transparent 65%
+    );
+}
+
+.hero img {
+
+    width: min(650px, 90vw);
+
+    max-height: 280px;
+
+    object-fit: contain;
+
+    filter:
+    drop-shadow(0 0 30px rgba(255,0,0,.3));
+
+    animation: float 5s infinite ease-in-out;
+}
+
+@keyframes float {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+}
+
+.hero h1 {
+
+    font-size:
+    clamp(50px,8vw,100px);
+
+    margin: 20px 0 10px;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.hero p {
+
+    max-width: 700px;
+
+    color: #999;
+}
+
+/* RULES */
+
+.container {
+
+    max-width: 1050px;
+
+    margin: auto;
+
+    padding: 80px 20px;
+}
+
+.rule {
+
+    position: relative;
+
+    background:
+    linear-gradient(
+    145deg,
+    #141414,
+    #090909
+    );
+
+    border: 1px solid #282828;
+
+    border-radius: 18px;
+
+    padding: 35px;
+
+    margin-bottom: 25px;
+
+    overflow: hidden;
+
+    transition: .35s;
+}
+
+.rule::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 200px;
+
+    height: 200px;
+
+    background: rgba(255,0,0,.08);
+
+    filter: blur(70px);
+
+    border-radius: 50%;
+
+    top: -100px;
+
+    right: -100px;
+}
+
+.rule:hover {
+
+    transform: translateY(-6px);
+
+    border-color: var(--red);
+
+    box-shadow:
+    0 20px 50px
+    rgba(255,0,0,.08);
+}
+
+.rule h2 {
+
+    position: relative;
+
+    color: var(--red);
+
+    margin-top: 0;
+
+    font-size: 25px;
+}
+
+.rule ul {
+
+    position: relative;
+
+    padding-left: 20px;
+}
+
+.rule li {
+
+    color: #aaa;
+
+    margin-bottom: 12px;
+}
+
+/* FINAL */
+
+.final {
+
+    text-align: center;
+
+    padding: 45px;
+
+    background:
+    radial-gradient(
+    circle,
+    rgba(150,0,0,.18),
+    #090909
+    );
+
+    border: 1px solid #292929;
+
+    border-radius: 20px;
+}
+
+.final h2 {
+
+    font-size: 32px;
+
+    color: white;
+}
+
+.final p {
+
+    color: #aaa;
+}
+
+.discord-button {
+
+    display: inline-block;
+
+    margin-top: 25px;
+
+    padding: 15px 28px;
+
+    background:
+    linear-gradient(
+    135deg,
+    #ff1717,
+    #900000
+    );
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    font-weight: bold;
+
+    transition: .3s;
+}
+
+.discord-button:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+    0 15px 40px
+    rgba(255,0,0,.35);
+}
+
+/* FOOTER */
+
+footer {
+
+    text-align: center;
+
+    padding: 40px 20px;
+
+    background: #030303;
+
+    border-top: 1px solid #202020;
+
+    color: #666;
+}
+
+footer strong {
+    color: var(--red);
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    nav {
+        padding: 0 5%;
+    }
+
+    .brand {
+        font-size: 16px;
+    }
+
+    .brand img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .home {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+    .rule {
+        padding: 25px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<a href="index.html" class="brand">
+
+<img src="909-sao.png">
+
+909 <span>S.A.O</span>
+
+</a>
+
+<a href="index.html" class="home">
+
+← Home
+
+</a>
+
+</nav>
+
+
+<section class="hero">
+
+<img
+src="909-sao.png"
+alt="909 S.A.O">
+
+<h1>
+
+COMMUNITY <span>RULES</span>
+
+</h1>
+
+<p>
+
+These rules exist to protect the community and ensure that everyone has a respectful and enjoyable experience.
+
+</p>
+
+</section>
+
+
+<div class="container">
+
+<div class="rule">
+
+<h2>📜 General Rules</h2>
+
+<ul>
+
+<li>Respect all members, staff, and opponents.</li>
+
+<li>No harassment, bullying, racism, sexism, or hate speech.</li>
+
+<li>Do not intentionally create unnecessary drama.</li>
+
+<li>Respect staff decisions and reasonable instructions.</li>
+
+<li>Do not impersonate other members or staff.</li>
+
+<li>Keep the community welcoming and respectful.</li>
+
+</ul>
+
+</div>
+
+
+<div class="rule">
+
+<h2>🚫 Cheating & Exploiting</h2>
+
+<ul>
+
+<li>No cheating, exploiting, scripting, or unfair advantages.</li>
+
+<li>No aimbot or unauthorized third-party software.</li>
+
+<li>Do not abuse bugs or glitches for an unfair advantage.</li>
+
+<li>Do not bypass punishments or restrictions.</li>
+
+<li>Serious violations may result in an immediate permanent ban.</li>
+
+</ul>
+
+</div>
+
+
+<div class="rule">
+
+<h2>💬 Discord Rules</h2>
+
+<ul>
+
+<li>Do not spam messages or excessive mentions.</li>
+
+<li>Do not send malicious or suspicious links.</li>
+
+<li>No advertising without staff permission.</li>
+
+<li>Use channels for their intended purpose.</li>
+
+<li>Respect the privacy of other members.</li>
+
+</ul>
+
+</div>
+
+
+<div class="rule">
+
+<h2>🤝 Member Expectations</h2>
+
+<ul>
+
+<li>Stay humble whether you win or lose.</li>
+
+<li>Respect everyone, including opponents.</li>
+
+<li>Help new members when possible.</li>
+
+<li>Support your teammates and community.</li>
+
+<li>Represent 909 S.A.O positively.</li>
+
+<li>Do not leak private community information.</li>
+
+</ul>
+
+</div>
+
+
+<div class="rule">
+
+<h2>⚠️ Punishments</h2>
+
+<ul>
+
+<li><strong>First Offense:</strong> Warning.</li>
+
+<li><strong>Second Offense:</strong> Timeout, mute, or kick.</li>
+
+<li><strong>Third Offense:</strong> Removal from the community.</li>
+
+<li><strong>Severe Violations:</strong> Immediate suspension or permanent ban.</li>
+
+</ul>
+
+</div>
+
+
+<div class="final">
+
+<h2>🔴 Final Reminder</h2>
+
+<p>
+
+By remaining in 909 S.A.O, you agree to follow these rules and respect the community.
+
+</p>
+
+<p style="color:#ff1010; font-weight:bold; margin-top:20px;">
+
+Stay Humble. Stay Loyal. Respect Everyone. Never Give Up.
+
+</p>
+
+<a
+class="discord-button"
+href="https://discord.gg/RF2ehxYnF"
+target="_blank"
+rel="noopener">
+
+Join 909 S.A.O →
+
+</a>
+
+</div>
+
+</div>
+
+
+<footer>
+
+<h2>
+
+909 <strong>S.A.O</strong>
+
+</h2>
+
+<p>
+One Community. One Family. One Goal.
+</p>
+
+<p>
+© 2026 909 S.A.O
+</p>
+
+</footer>
+
+</body>
+</html>

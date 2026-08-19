@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>909 S.A.O | Official Community</title>
+
+<style>
+:root {
+    --red: #ff1010;
+    --dark-red: #750000;
+    --black: #050505;
+    --card: rgba(18,18,18,.8);
+    --white: #f5f5f5;
+    --gray: #a0a0a0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--red);
+    border-radius: 10px;
+}
+
+/* BACKGROUND */
+
+.bg-glow {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: rgba(255, 0, 0, 0.12);
+    filter: blur(150px);
+    border-radius: 50%;
+    z-index: -1;
+    animation: moveGlow 12s infinite alternate ease-in-out;
+}
+
+@keyframes moveGlow {
+    0% {
+        transform: translate(-200px, -100px);
+    }
+
+    100% {
+        transform: translate(80vw, 70vh);
+    }
+}
+
+/* NAVIGATION */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+    background: rgba(5,5,5,.82);
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgba(255,255,255,.08);
+
+    z-index: 999;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    text-decoration: none;
+    color: white;
+
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 1px;
+}
+
+.brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.brand span {
+    color: var(--red);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #bdbdbd;
+    font-size: 14px;
+    font-weight: bold;
+
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.discord-button {
+    padding: 11px 19px;
+    background: linear-gradient(135deg, #ff1717, #900000);
+
+    border-radius: 8px;
+
+    color: white !important;
+
+    box-shadow: 0 0 25px rgba(255,0,0,.25);
+}
+
+.discord-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 35px rgba(255,0,0,.5);
+}
+
+/* MOBILE MENU */
+
+.menu {
+    display: none;
+
+    background: transparent;
+    color: white;
+
+    border: 1px solid #333;
+    border-radius: 8px;
+
+    padding: 8px 12px;
+
+    font-size: 20px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 120px 20px 70px;
+
+    position: relative;
+}
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background:
+    radial-gradient(circle at center,
+    rgba(255,0,0,.13),
+    transparent 55%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    animation: heroEntrance 1.2s ease;
+}
+
+@keyframes heroEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(45px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-logo {
+    width: min(850px, 90vw);
+    max-height: 420px;
+
+    object-fit: contain;
+
+    filter:
+    drop-shadow(0 0 25px rgba(255,0,0,.35));
+
+    animation: logoFloat 5s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.hero h1 {
+    margin-top: 20px;
+
+    font-size: clamp(55px, 10vw, 120px);
+
+    letter-spacing: 8px;
+
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: var(--red);
+}
+
+.hero p {
+    color: var(--gray);
+
+    font-size: 17px;
+
+    margin-top: 10px;
+}
+
+.hero-buttons {
+    margin-top: 35px;
+
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px 26px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    transition: .3s;
+}
+
+.btn-red {
+    color: white;
+
+    background: linear-gradient(135deg, #ff1717, #990000);
+
+    box-shadow: 0 10px 35px rgba(255,0,0,.2);
+}
+
+.btn-dark {
+    color: white;
+
+    background: rgba(255,255,255,.04);
+
+    border: 1px solid #303030;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+}
+
+.btn-red:hover {
+    box-shadow: 0 15px 45px rgba(255,0,0,.45);
+}
+
+.btn-dark:hover {
+    border-color: var(--red);
+    background: rgba(255,0,0,.08);
+}
+
+/* STATS */
+
+.stats {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    max-width: 900px;
+
+    margin: -20px auto 0;
+
+    position: relative;
+
+    z-index: 5;
+
+    padding: 0 20px;
+
+    gap: 15px;
+}
+
+.stat {
+    background: rgba(16,16,16,.85);
+
+    backdrop-filter: blur(10px);
+
+    border: 1px solid #252525;
+
+    border-radius: 14px;
+
+    padding: 25px;
+
+    text-align: center;
+}
+
+.stat h2 {
+    color: var(--red);
+
+    font-size: 32px;
+}
+
+.stat p {
+    color: #888;
+
+    font-size: 13px;
+
+    margin-top: 5px;
+}
+
+/* GENERAL */
+
+section {
+    padding: 110px 8%;
+}
+
+.section-title {
+    text-align: center;
+
+    margin-bottom: 50px;
+}
+
+.section-title small {
+    color: var(--red);
+
+    font-weight: bold;
+
+    letter-spacing: 3px;
+}
+
+.section-title h2 {
+    margin-top: 10px;
+
+    font-size: clamp(35px, 5vw, 55px);
+}
+
+.section-title h2 span {
+    color: var(--red);
+}
+
+.section-title p {
+    color: #888;
+
+    margin-top: 12px;
+}
+
+/* GLASS BOX */
+
+.glass {
+    max-width: 950px;
+
+    margin: auto;
+
+    background: rgba(17,17,17,.75);
+
+    border: 1px solid #282828;
+
+    border-radius: 18px;
+
+    padding: 40px;
+
+    backdrop-filter: blur(12px);
+
+    color: #bcbcbc;
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 20px;
+
+    max-width: 1200px;
+
+    margin: auto;
+}
+
+.card {
+    background: var(--card);
+
+    border: 1px solid #242424;
+
+    border-radius: 16px;
+
+    padding: 32px;
+
+    transition: .35s;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    background: rgba(255,0,0,.08);
+
+    filter: blur(50px);
+
+    border-radius: 50%;
+
+    top: -60px;
+    right: -60px;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+
+    border-color: var(--red);
+
+    box-shadow: 0 20px 50px rgba(0,0,0,.5);
+}
+
+.card-icon {
+    font-size: 35px;
+
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    color: white;
+
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #888;
+
+    font-size: 14px;
+}
+
+/* MOTTO */
+
+.motto-section {
+    background:
+    radial-gradient(circle at center,
+    rgba(150,0,0,.25),
+    transparent 70%);
+}
+
+.motto {
+    max-width: 1000px;
+
+    margin: auto;
+
+    text-align: center;
+
+    font-size: clamp(25px, 4vw, 45px);
+
+    font-weight: 900;
+
+    color: white;
+}
+
+.motto span {
+    color: var(--red);
+}
+
+/* STAFF */
+
+.staff-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+
+    max-width: 1100px;
+
+    margin: auto;
+}
+
+.staff-card {
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        #151515,
+        #090909
+    );
+
+    border: 1px solid #282828;
+
+    border-radius: 20px;
+
+    padding: 35px 25px;
+
+    transition: .35s;
+}
+
+.staff-card:hover {
+    transform: translateY(-10px);
+
+    border-color: var(--red);
+
+    box-shadow: 0 20px 45px rgba(255,0,0,.12);
+}
+
+.staff-image {
+    width: 120px;
+    height: 120px;
+
+    object-fit: contain;
+
+    margin-bottom: 15px;
+
+    filter: drop-shadow(0 0 12px rgba(255,0,0,.2));
+}
+
+.staff-card h3 {
+    font-size: 22px;
+}
+
+.staff-role {
+    color: var(--red);
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin: 8px 0 15px;
+}
+
+.staff-card p {
+    color: #888;
+
+    font-size: 14px;
+}
+
+/* CTA */
+
+.cta {
+    text-align: center;
+
+    padding: 100px 20px;
+
+    background:
+    linear-gradient(
+        180deg,
+        transparent,
+        rgba(100,0,0,.15)
+    );
+}
+
+.cta h2 {
+    font-size: clamp(40px, 6vw, 70px);
+}
+
+.cta span {
+    color: var(--red);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 50px 20px;
+
+    text-align: center;
+
+    background: #030303;
+
+    border-top: 1px solid #1f1f1f;
+}
+
+footer h2 {
+    font-size: 28px;
+}
+
+footer h2 span {
+    color: var(--red);
+}
+
+footer p {
+    color: #666;
+
+    margin-top: 10px;
+
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+
+    .menu {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+
+        top: 76px;
+        left: 0;
+
+        width: 100%;
+
+        background: #090909;
+
+        flex-direction: column;
+
+        padding: 25px;
+
+        border-bottom: 1px solid #222;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        width: 100%;
+
+        text-align: center;
+
+        padding: 10px;
+    }
+
+    .grid,
+    .staff-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 85px 6%;
+    }
+
+    .glass {
+        padding: 28px;
+    }
+}
+
+/* SCROLL ANIMATION */
+
+.reveal {
+    opacity: 0;
+
+    transform: translateY(40px);
+
+    transition: 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+
+    transform: translateY(0);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg-glow"></div>
+
+<nav>
+
+<a href="#home" class="brand">
+<img src="909-sao.png" alt="909 S.A.O">
+909 <span>S.A.O</span>
+</a>
+
+<button class="menu" onclick="toggleMenu()">☰</button>
+
+<div class="nav-links" id="navLinks">
+
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#verification">Verification</a>
+<a href="#staff">Staff</a>
+<a href="rules.html">Rules</a>
+
+<a class="discord-button"
+href="https://discord.gg/RF2ehxYnF"
+target="_blank"
+rel="noopener">
+
+Join Discord
+
+</a>
+
+</div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<img
+src="909-sao.png"
+alt="909 S.A.O Logo"
+class="hero-logo">
+
+<h1>
+909 <span>S.A.O</span>
+</h1>
+
+<p>
+One Community. One Family. One Goal.
+</p>
+
+<div class="hero-buttons">
+
+<a class="btn btn-red"
+href="https://discord.gg/RF2ehxYnF"
+target="_blank"
+rel="noopener">
+
+Join Our Discord →
+
+</a>
+
+<a class="btn btn-dark"
+href="rules.html">
+
+Read the Rules 📜
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- STATS -->
+
+<div class="stats reveal">
+
+<div class="stat">
+<h2>909</h2>
+<p>Community Identity</p>
+</div>
+
+<div class="stat">
+<h2>S.A.O</h2>
+<p>One United Community</p>
+</div>
+
+<div class="stat">
+<h2>∞</h2>
+<p>Always Growing</p>
+</div>
+
+</div>
+
+<!-- ABOUT -->
+
+<section id="about" class="reveal">
+
+<div class="section-title">
+
+<small>WHO WE ARE</small>
+
+<h2>
+ABOUT <span>909 S.A.O</span>
+</h2>
+
+<p>
+More than a community. A place to belong.
+</p>
+
+</div>
+
+<div class="glass">
+
+<p>
+
+909 S.A.O is built for people who want more than just another server. We are a community focused on connection, loyalty, improvement, respect, and creating memorable experiences together.
+
+</p>
+
+<br>
+
+<p>
+
+Whether you are here to compete, improve your skills, meet new people, or simply find a community where you belong, 909 S.A.O gives members a place to grow together.
+
+</p>
+
+<br>
+
+<p>
+
+We believe that being skilled is important, but how you treat others matters just as much. Respect, humility, and loyalty are part of what makes our community strong.
+
+</p>
+
+</div>
+
+</section>
+
+<!-- WHAT WE DO -->
+
+<section class="reveal">
+
+<div class="section-title">
+
+<small>OUR COMMUNITY</small>
+
+<h2>
+WHAT <span>WE DO</span>
+</h2>
+
+<p>
+Play. Improve. Connect. Grow.
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="card-icon">🎮</div>
+<h3>Play Together</h3>
+<p>
+Join other members, play together, compete, and create unforgettable memories.
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">📈</div>
+<h3>Improve</h3>
+<p>
+Learn from others, practice your skills, and continue becoming better.
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🤝</div>
+<h3>Build Connections</h3>
+<p>
+Meet new people, create friendships, and become part of something bigger.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- VERIFICATION -->
+
+<section id="verification" class="reveal">
+
+<div class="section-title">
+
+<small>COMMUNITY SECURITY</small>
+
+<h2>
+WHY <span>VERIFICATION?</span>
+</h2>
+
+<p>
+A safer community starts with protecting its members.
+</p>
+
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="card-icon">🛡️</div>
+<h3>Stay Protected</h3>
+<p>
+Verification helps reduce bots, fake accounts, raids, and suspicious activity.
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">👤</div>
+<h3>Real Community</h3>
+<p>
+It helps organize access and ensures members complete the required process.
+</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🔒</div>
+<h3>Secure Access</h3>
+<p>
+Keeping the community organized helps create a safer experience for everyone.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- MOTTO -->
+
+<section class="motto-section reveal">
+
+<div class="section-title">
+
+<small>OUR VALUES</small>
+
+<h2>
+OUR <span>MOTTO</span>
+</h2>
+
+</div>
+
+<div class="motto">
+
+“Stay <span>Humble.</span>
+Stay <span>Loyal.</span>
+Respect <span>Everyone.</span>
+Never Give Up.”
+
+</div>
+
+</section>
+
+<!-- STAFF -->
+
+<section id="staff" class="reveal">
+
+<div class="section-title">
+
+<small>THE TEAM</small>
+
+<h2>
+STAFF & <span>LEADERSHIP</span>
+</h2>
+
+<p>
+The people helping build and protect 909 S.A.O.
+</p>
+
+</div>
+
+<div class="staff-grid">
+
+<div class="staff-card">
+
+<img src="909-sao.png" class="staff-image">
+
+<h3>Founder</h3>
+
+<div class="staff-role">
+FOUNDER
+</div>
+
+<p>
+Leading the vision and future of the 909 S.A.O community.
+</p>
+
+</div>
+
+<div class="staff-card">
+
+<img src="909-sao.png" class="staff-image">
+
+<h3>Administrator</h3>
+
+<div class="staff-role">
+ADMINISTRATION
+</div>
+
+<p>
+Helping manage the community and keep everything organized.
+</p>
+
+</div>
+
+<div class="staff-card">
+
+<img src="909-sao.png" class="staff-image">
+
+<h3>Moderator</h3>
+
+<div class="staff-role">
+MODERATION
+</div>
+
+<p>
+Helping keep the community safe, respectful, and welcoming.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+
+<section class="cta reveal">
+
+<h2>
+READY TO JOIN <span>909 S.A.O?</span>
+</h2>
+
+<p style="color:#888; margin-top:12px;">
+Become part of the community today.
+</p>
+
+<div class="hero-buttons">
+
+<a class="btn btn-red"
+href="https://discord.gg/RF2ehxYnF"
+target="_blank"
+rel="noopener">
+
+Join Discord →
+
+</a>
+
+<a class="btn btn-dark"
+href="rules.html">
+
+Read the Rules 📜
+
+</a>
+
+</div>
+
+</section>
+
+<footer>
+
+<h2>
+909 <span>S.A.O</span>
+</h2>
+
+<p>
+One Community. One Family. One Goal.
+</p>
+
+<p>
+© 2026 909 S.A.O. All Rights Reserved.
+</p>
+
+</footer>
+
+<script>
+
+function toggleMenu() {
+    document
+    .getElementById("navLinks")
+    .classList
+    .toggle("active");
+}
+
+const reveals = document.querySelectorAll(".reveal");
+
+function revealOnScroll() {
+
+    reveals.forEach(function(element) {
+
+        const windowHeight = window.innerHeight;
+
+        const elementTop =
+        element.getBoundingClientRect().top;
+
+        if (elementTop < windowHeight - 100) {
+
+            element.classList.add("active");
+
+        }
+
+    });
+
+}
+
+window.addEventListener("scroll", revealOnScroll);
+
+revealOnScroll();
+
+</script>
+
+</body>
+</html>
